@@ -1,0 +1,109 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-saffron: var(--saffron);
+  --color-leaf: var(--leaf);
+  --color-ink: var(--ink);
+  --color-sand: var(--sand);
+
+  --font-display: "Fraunces", "Tiro Devanagari Hindi", Georgia, serif;
+  --font-body: "Tiro Devanagari Hindi", "Inter", system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px oklch(0.2 0.04 60 / 0.04), 0 8px 24px oklch(0.2 0.04 60 / 0.06);
+  --shadow-lift: 0 1px 2px oklch(0.2 0.04 60 / 0.06), 0 20px 40px -12px oklch(0.2 0.04 60 / 0.18);
+
+  --gradient-warm: linear-gradient(135deg, oklch(0.72 0.16 50), oklch(0.62 0.2 30));
+  --gradient-leaf: linear-gradient(135deg, oklch(0.55 0.13 150), oklch(0.42 0.1 165));
+}
+
+:root {
+  --radius: 0.75rem;
+
+  --background: oklch(0.985 0.01 85);
+  --foreground: oklch(0.22 0.03 60);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.03 60);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.03 60);
+
+  --primary: oklch(0.55 0.18 35);          /* saffron / terracotta */
+  --primary-foreground: oklch(0.99 0.01 85);
+
+  --secondary: oklch(0.94 0.025 85);
+  --secondary-foreground: oklch(0.28 0.03 60);
+
+  --muted: oklch(0.95 0.015 85);
+  --muted-foreground: oklch(0.48 0.02 60);
+
+  --accent: oklch(0.45 0.11 160);          /* deep leaf green */
+  --accent-foreground: oklch(0.99 0.01 85);
+
+  --destructive: oklch(0.55 0.22 27);
+  --destructive-foreground: oklch(0.99 0.01 85);
+
+  --border: oklch(0.9 0.015 75);
+  --input: oklch(0.9 0.015 75);
+  --ring: oklch(0.55 0.18 35);
+
+  --saffron: oklch(0.72 0.17 55);
+  --leaf: oklch(0.5 0.12 155);
+  --ink: oklch(0.22 0.03 60);
+  --sand: oklch(0.96 0.025 85);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@utility bg-gradient-warm { background-image: var(--gradient-warm); }
+@utility bg-gradient-leaf { background-image: var(--gradient-leaf); }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@utility shadow-lift { box-shadow: var(--shadow-lift); }
+
+@utility paper {
+  background-image:
+    radial-gradient(oklch(0.55 0.18 35 / 0.04) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
